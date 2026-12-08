@@ -50,6 +50,27 @@ if [ "$KIOSK" = yes ]; then
   pb "Add :UIRequiresFullScreen bool true"
 fi
 
+# iOS 27 SDK refuses to launch apps without the UIScene lifecycle; the Capacitor template has none.
+cat >> "$APP/AppDelegate.swift" <<'SWIFT'
+
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+    var window: UIWindow?
+}
+SWIFT
+SM=":UIApplicationSceneManifest"
+CFG="$SM:UISceneConfigurations:UIWindowSceneSessionRoleApplication:0"
+/usr/libexec/PlistBuddy \
+  -c "Add $SM dict" \
+  -c "Add $SM:UIApplicationSupportsMultipleScenes bool false" \
+  -c "Add $SM:UISceneConfigurations dict" \
+  -c "Add $SM:UISceneConfigurations:UIWindowSceneSessionRoleApplication array" \
+  -c "Add $CFG dict" \
+  -c "Add $CFG:UISceneConfigurationName string Default Configuration" \
+  -c "Add $CFG:UISceneDelegateClassName string \$(PRODUCT_MODULE_NAME).SceneDelegate" \
+  -c "Add $CFG:UISceneStoryboardFile string Main" \
+  "$PLIST"
+/usr/libexec/PlistBuddy -c "Print $SM" "$PLIST"
+
 cp "$ROOT/assets/icon.png" "$APP/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png"
 for f in "$APP"/Assets.xcassets/Splash.imageset/*.png; do cp "$ROOT/assets/splash.png" "$f"; done
 

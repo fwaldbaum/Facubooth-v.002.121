@@ -16,10 +16,7 @@ workflows:
         script: |
           export BUILD_NUMBER=${BUILD_NUMBER:-1}
           set -eo pipefail
-          # Xcode 27+ SDK requires the UIScene lifecycle, which the Capacitor shell lacks: build with Xcode 26.
-          X=$(ls -d /Applications/Xcode-26*.app 2>/dev/null | sort -V | tail -1)
-          [ -n "$X" ] || { echo "Xcode 26 not found:"; ls /Applications | grep -i xcode; exit 1; }
-          export DEVELOPER_DIR="$X/Contents/Developer"
+          ls /Applications | grep -i xcode || true
           xcodebuild -version
           grep -v '^#' ios/apps.tsv | while IFS=$'\t' read -r slug id name path kiosk; do
             [ -n "$slug" ] || continue
