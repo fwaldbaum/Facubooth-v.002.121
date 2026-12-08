@@ -56,7 +56,7 @@ for f in "$APP"/Assets.xcassets/Splash.imageset/*.png; do cp "$ROOT/assets/splas
 xcodebuild \
   -workspace "$WORK/ios/App/App.xcworkspace" -scheme App -configuration Release \
   -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$WORK/dd" \
-  MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+  MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" IPHONEOS_DEPLOYMENT_TARGET=15.0 \
   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
   build | tail -n 25
 
