@@ -34,7 +34,7 @@ cat > capacitor.config.json <<JSON
 }
 JSON
 
-npx cap add ios --packagemanager SPM
+npx cap add ios
 
 APP="$WORK/ios/App/App"
 PLIST="$APP/Info.plist"
@@ -54,7 +54,7 @@ cp "$ROOT/assets/icon.png" "$APP/Assets.xcassets/AppIcon.appiconset/AppIcon-512@
 for f in "$APP"/Assets.xcassets/Splash.imageset/*.png; do cp "$ROOT/assets/splash.png" "$f"; done
 
 xcodebuild \
-  -project "$WORK/ios/App/App.xcodeproj" -scheme App -configuration Release \
+  -workspace "$WORK/ios/App/App.xcworkspace" -scheme App -configuration Release \
   -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$WORK/dd" \
   MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
