@@ -19,7 +19,7 @@ cd "$WORK"
 cat > package.json <<JSON
 { "name": "facubooth-$SLUG", "private": true, "version": "$VERSION" }
 JSON
-npm install --no-audit --no-fund @capacitor/core@7 @capacitor/cli@7 @capacitor/ios@7 >/dev/null
+npm install --no-audit --no-fund @capacitor/core@7 @capacitor/cli@7 @capacitor/ios@7
 
 sed "s#__START_URL__#${START_URL}#" "$ROOT/error.html" > www/error.html
 cp www/error.html www/index.html

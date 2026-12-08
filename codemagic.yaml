@@ -15,10 +15,11 @@ workflows:
       - name: Build the three apps
         script: |
           export BUILD_NUMBER=${BUILD_NUMBER:-1}
+          set -eo pipefail
           grep -v '^#' ios/apps.tsv | while IFS=$'\t' read -r slug id name path kiosk; do
             [ -n "$slug" ] || continue
             echo "== $name"
-            ios/build-ipa.sh "$slug" "$id" "$name" "$path" "$kiosk" </dev/null
+            ios/build-ipa.sh "$slug" "$id" "$name" "$path" "$kiosk" </dev/null || { echo "FAILED: $name"; exit 1; }
           done
           ls -lh ios/build/out
     artifacts:
