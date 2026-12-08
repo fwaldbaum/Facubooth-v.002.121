@@ -1,0 +1,7 @@
+server/app/config.php
+server/app/storage/
+server/media/
+ios/build/
+*.ipa
+.DS_Store
+node_modules/

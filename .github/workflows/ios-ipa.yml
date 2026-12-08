@@ -1,0 +1,33 @@
+name: iOS IPA (unsigned)
+
+on:
+  push:
+    branches: [main]
+    paths: ["ios/**", ".github/workflows/ios-ipa.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build the three apps
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          grep -v '^#' ios/apps.tsv | while IFS=$'\t' read -r slug id name path kiosk; do
+            [ -n "$slug" ] || continue
+            echo "::group::$name"
+            ios/build-ipa.sh "$slug" "$id" "$name" "$path" "$kiosk" </dev/null
+            echo "::endgroup::"
+          done
+          ls -lh ios/build/out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: facubooth-ipa
+          path: ios/build/out/*.ipa
+          retention-days: 30

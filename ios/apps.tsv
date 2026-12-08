@@ -1,0 +1,4 @@
+# slug	bundle id	display name	start path	kiosk (hide status bar, lock fullscreen)
+cabina	cl.zerosolutions.facubooth.cabina	Facubooth	/	yes
+organizador	cl.zerosolutions.facubooth.organizador	FB Organizador	/control	no
+admin	cl.zerosolutions.facubooth.admin	FB Admin	/admin	no
