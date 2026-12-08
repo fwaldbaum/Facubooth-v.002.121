@@ -29,6 +29,10 @@ en `main`, o a mano desde *Actions → iOS IPA (unsigned) → Run workflow*. Las
 - `Facubooth-organizador.ipa`
 - `Facubooth-admin.ipa`
 
+También se compilan en [Codemagic](https://codemagic.io) con `codemagic.yaml` (workflow *Facubooth iOS (unsigned)*,
+Mac mini M2 del plan gratis): agrega este repo como app en Codemagic y cada push a `main` genera los tres .ipa como
+artefactos del build.
+
 Los .ipa **no están firmados**. Para instalarlos en un iPhone o iPad, fírmalos con tu Apple ID en
 [Sideloadly](https://sideloadly.io) o [AltStore](https://altstore.io). Con un Apple ID gratis duran 7 días y se pueden
 tener hasta 3 apps instaladas a la vez; con una cuenta de Apple Developer duran un año.
